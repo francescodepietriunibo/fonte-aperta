@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fonte Aperta — Notizie e approfondimenti verificabili</title>
+  <meta name="description" content="Enciclopedia collaborativa delle notizie in tempo reale, basata esclusivamente su fonti primarie verificabili.">
+  <meta name="theme-color" content="#0b0e14">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+  <!-- HEADER MODERNO CON CONTROLLO SEGMENTATO E TAB CATEGORIE -->
+  <header class="site-header">
+    <div class="hd-top">
+      <a href="#/" class="brand" id="brandHomeBtn">
+        <span>Fonte Aperta</span>
+        <span class="brand-dot" aria-hidden="true"></span>
+      </a>
+
+      <!-- Controllo segmentato -->
+      <div class="seg-control" role="tablist" aria-label="Tipo contenuto">
+        <button type="button" class="seg-btn active" data-kind="Tutto">Tutto</button>
+        <button type="button" class="seg-btn" data-kind="Notizie">
+          <span class="seg-dot"></span> Notizie
+        </button>
+        <button type="button" class="seg-btn" data-kind="Approfondimenti">Approfondimenti</button>
+      </div>
+
+      <div class="hd-actions">
+        <input type="search" id="searchInput" class="search-pill" placeholder="Cerca notizie o voci..." aria-label="Cerca notizie o voci">
+        <button type="button" class="btn small" id="authBtn">Accedi</button>
+        <a href="#/nuova" class="btn primary small">+ Voce</a>
+      </div>
+    </div>
+
+    <!-- Barra Tab Orizzontali con Contatori -->
+    <div class="cat-bar-wrap">
+      <nav class="cat-bar" id="catBar" aria-label="Categorie e viste"></nav>
+    </div>
+  </header>
+
+  <!-- CONTENITORE PRINCIPALE -->
+  <main class="shell" id="app" aria-live="polite">
+    <p style="color: var(--soft); font-size: 14px;">Caricamento voci verificate in corso…</p>
+  </main>
+
+  <!-- DIPENDENZE E AVVIO APPLICAZIONE -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/config.js"></script>
+  <script src="/app.js"></script>
+  <script>
+    // Avvio iniziale: carica la sessione utente e popola gli articoli dal database
+    loadSession().then(reload);
+  </script>
+</body>
+</html>
