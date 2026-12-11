@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    { "source": "/voce/:slug", "destination": "https://TUO-PROGETTO.supabase.co/functions/v1/public/voce/:slug" },
+    { "source": "/feed.xml", "destination": "https://TUO-PROGETTO.supabase.co/functions/v1/public/feed.xml" },
+    { "source": "/feed.json", "destination": "https://TUO-PROGETTO.supabase.co/functions/v1/public/feed.json" }
+  ],
+  "headers": [{ "source": "/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }]
+}
